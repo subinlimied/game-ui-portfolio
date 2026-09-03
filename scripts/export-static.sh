@@ -61,10 +61,17 @@ if [ -n "$BASE_PATH" ]; then
     BASE_PATH="$BASE_PATH" xargs -0 perl -pi \
       -e 's{(["\x27`])/(_next/|library/|media/|og\.png|favicon\.svg)}{$1$ENV{BASE_PATH}/$2}g'
 
-  remaining=$(grep -rhoE '(["\x27`])/(_next|library|media)/' "$OUT" \
-    --include='*.html' --include='*.js' --include='*.css' 2>/dev/null | wc -l | tr -d ' ')
-  if [ "$remaining" != "0" ]; then
-    echo "경고: 접두사가 붙지 않은 절대경로가 $remaining 곳 남았습니다." >&2
+  # 검사도 치환과 같은 정규식 엔진(perl)으로 해야 한다. grep -E 는 \x27 을
+  # hex 이스케이프로 읽지 않아 문자 클래스가 달라진다.
+  leftover=$(find "$OUT" -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -print0 |
+    xargs -0 perl -ne '
+      while (m{(["\x27`])/(_next/|library/|media/|og\.png|favicon\.svg)}g) {
+        print "$ARGV: ", substr($_, $-[0], 60), "\n";
+      }' | head -20)
+
+  if [ -n "$leftover" ]; then
+    echo "오류: 접두사가 붙지 않은 절대경로가 남았습니다." >&2
+    echo "$leftover" >&2
     exit 1
   fi
 fi
