@@ -32,17 +32,26 @@ export const copy = {
 
   workEyebrow: { ko: 'SELECTED RELEASES', en: 'SELECTED RELEASES' },
   workHint: { ko: '클릭해서 자세히 보기', en: 'CLICK TO EXPLORE' },
-  groupShipped: { ko: '런칭 프로젝트 · 2022 — 2025', en: 'LAUNCH PROJECTS · 2022 — 2025' },
+  groupShipped: {
+    ko: '런칭 프로젝트 · 2022 — 2025',
+    en: 'LAUNCH PROJECTS · 2022 — 2025',
+  },
   groupShippedNote: { ko: '아트 · UI/UX 총괄', en: 'Art & UI/UX ownership' },
   groupCasual: { ko: '캐주얼 타이틀 UI/UX', en: 'CASUAL TITLE UI/UX' },
-  groupCasualNote: { ko: '코어 플레이 · 메타 · BM', en: 'Core play · Meta · BM' },
+  groupCasualNote: {
+    ko: '코어 플레이 · 메타 · BM',
+    en: 'Core play · Meta · BM',
+  },
   views: { ko: '컷', en: 'Views' },
   openProject: { ko: '프로젝트 자세히 보기', en: 'View project details' },
   gameUiScreen: { ko: '게임 UI 화면', en: 'game UI screen' },
 
   motionEyebrow: { ko: 'MOTION & FEEDBACK', en: 'MOTION & FEEDBACK' },
   motionHint: { ko: '실제 게임플레이 캡처', en: 'REAL GAMEPLAY CAPTURES' },
-  motionTitle: { ko: '모든 탭에는\n응답이 필요합니다.', en: 'Every tap\ndeserves a response.' },
+  motionTitle: {
+    ko: '모든 탭에는\n응답이 필요합니다.',
+    en: 'Every tap\ndeserves a response.',
+  },
   motionBody: {
     ko: '입력의 결과를 즉시 이해하고, 성공의 순간을 충분히 즐길 수 있도록 타이밍과 피드백의 강도를 설계합니다.',
     en: 'I tune timing and intensity so the result of an input reads instantly — and so a win gets the beat it deserves.',
@@ -50,7 +59,10 @@ export const copy = {
   motionCase: { ko: '모션 사례', en: 'motion example' },
 
   personalEyebrow: { ko: 'PERSONAL WORKS', en: 'PERSONAL WORKS' },
-  personalHint: { ko: '개인 프로젝트 · 게임잼', en: 'SIDE PROJECTS & GAME JAMS' },
+  personalHint: {
+    ko: '개인 프로젝트 · 게임잼',
+    en: 'SIDE PROJECTS & GAME JAMS',
+  },
   personalTitle: { ko: '만들면서\n배웁니다.', en: 'I learn\nby building.' },
   personalBody: {
     ko: '다양한 개인 프로젝트와 게임잼을 통해 게임 개발 전반과 캐주얼 아트 디자인 역량을 꾸준히 확장해왔습니다. 기획·아트·UI·개발까지 직접 경험하며, 유저가 즐거워할 콘텐츠를 여러 시각에서 실험해본 작업물들입니다.',
@@ -58,7 +70,10 @@ export const copy = {
   },
 
   approachEyebrow: { ko: 'DESIGN PRACTICE', en: 'DESIGN PRACTICE' },
-  approachTitle: { ko: 'Clarity first.\nDelight in every beat.', en: 'Clarity first.\nDelight in every beat.' },
+  approachTitle: {
+    ko: 'Clarity first.\nDelight in every beat.',
+    en: 'Clarity first.\nDelight in every beat.',
+  },
   approachBody: {
     ko: '화면 한 장이 아니라, 플레이어가 목표를 이해하고 행동하고 보상을 받는 전체 루프를 설계합니다.',
     en: 'I design the whole loop — understanding the goal, acting on it, getting rewarded — not a single screen.',
@@ -87,7 +102,10 @@ export const copy = {
     { ko: 'BM · 패키지 UI', en: 'BM & Package UI' },
   ] as Text[],
 
-  footerThanks: { ko: '플레이해 주셔서 감사합니다.', en: 'Thanks for playing.' },
+  footerThanks: {
+    ko: '플레이해 주셔서 감사합니다.',
+    en: 'Thanks for playing.',
+  },
   footerNote: {
     ko: 'GAME UI/UX PORTFOLIO\n임수빈 · GAME UI/UX ARTIST',
     en: 'GAME UI/UX PORTFOLIO\nLIM SUBIN · GAME UI/UX ARTIST',
@@ -96,7 +114,10 @@ export const copy = {
 
   dialogProject: { ko: '프로젝트', en: 'PROJECT' },
   dialogClose: { ko: '프로젝트 닫기', en: 'Close project' },
-  dialogArchive: { ko: 'UI 시스템 & 인터랙션 아카이브', en: 'UI SYSTEM & INTERACTION ARCHIVE' },
+  dialogArchive: {
+    ko: 'UI 시스템 & 인터랙션 아카이브',
+    en: 'UI SYSTEM & INTERACTION ARCHIVE',
+  },
   dialogEnd: { ko: '프로젝트 끝', en: 'END OF PROJECT' },
   labelRole: { ko: '역할', en: 'Role' },
   labelPeriod: { ko: '참여 기간', en: 'Period' },

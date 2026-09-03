@@ -34,7 +34,10 @@ export const shippedTitles: Project[] = [
     genre: { ko: '미드코어 캐주얼 슈팅', en: 'Midcore Casual Shooter' },
     period: '24.08 ~ 25.02',
     role: { ko: 'UI/UX 디자인 · 광고 소재', en: 'UI/UX Design · Ad Creative' },
-    release: { ko: 'Google Play · App Store 출시', en: 'Released on Google Play & App Store' },
+    release: {
+      ko: 'Google Play · App Store 출시',
+      en: 'Released on Google Play & App Store',
+    },
     summary: {
       ko: '런칭 준비 단계에 투입되어 메인 외 추가 컨텐츠의 UI/UX를 담당했습니다. 기획 설명만 전달받고 플로우와 레이아웃을 직접 설계해, 오픈 스펙까지 늘어나는 피처에도 일정을 지킬 수 있게 했습니다.',
       en: 'Joined during launch preparation and owned the UI/UX for content beyond the main loop. Working from spec briefings alone, I designed the flows and layouts myself so the schedule held as features kept landing before open.',
@@ -80,11 +83,23 @@ export const shippedTitles: Project[] = [
       ['06_buddy_pass.webp', 'BM · 버디 패스 팝업', 'BM · Buddy Pass Popup'],
       ['07_pause.webp', '인게임 일시정지', 'In-game Pause'],
       ['08_skill_unlock.webp', '스킬 해금 연출', 'Skill Unlock Sequence'],
-      ['09_idle_reward.webp', '방치 보상 · 제이크의 우리', 'Idle Reward · Jake’s Cage'],
+      [
+        '09_idle_reward.webp',
+        '방치 보상 · 제이크의 우리',
+        'Idle Reward · Jake’s Cage',
+      ],
       ['10_idle_detail.webp', '방치 보상 상세 팝업', 'Idle Reward Detail'],
       ['12_ui_concept.webp', 'UI 디자인 컨셉 보드', 'UI Concept Board'],
-      ['11_before_after.webp', '스킬 선택 UI · 개선 전후', 'Skill Select UI · Before & After'],
-      ['13_currency_icons.webp', '성장 · 재화 아이콘', 'Progression & Currency Icons'],
+      [
+        '11_before_after.webp',
+        '스킬 선택 UI · 개선 전후',
+        'Skill Select UI · Before & After',
+      ],
+      [
+        '13_currency_icons.webp',
+        '성장 · 재화 아이콘',
+        'Progression & Currency Icons',
+      ],
       ['14_skill_crest.webp', '스킬 등급별 휘장 UI', 'Skill Rarity Crest UI'],
       ['15_ad_creative.webp', '광고 소재 디자인', 'Ad Creative Design'],
     ]),
@@ -99,7 +114,10 @@ export const shippedTitles: Project[] = [
     period: '23.12 ~ 24.01',
     role: { ko: '아트 100% 담당', en: 'Sole Artist (100%)' },
     release: { ko: '2024년 1월 출시', en: 'Released January 2024' },
-    team: { ko: '프로그래머 1 · 그래픽 1 · 기획 1', en: '1 engineer · 1 artist · 1 designer' },
+    team: {
+      ko: '프로그래머 1 · 그래픽 1 · 기획 1',
+      en: '1 engineer · 1 artist · 1 designer',
+    },
     summary: {
       ko: '3인 개발팀에서 아트 전 영역을 담당한 방치형 RPG입니다. 캐릭터부터 아이콘, 인게임 UI까지 게임에 들어가는 모든 그래픽 리소스를 제작했습니다.',
       en: 'An idle RPG built by a team of three, where I covered every piece of art — characters, icons and the entire in-game UI.',
@@ -150,7 +168,10 @@ export const shippedTitles: Project[] = [
     period: '23.03 ~ 23.09',
     role: { ko: '아트 100% 담당', en: 'Sole Artist (100%)' },
     release: { ko: '2023년 9월 출시', en: 'Released September 2023' },
-    team: { ko: '프로그래머 1 · 그래픽 1 · 기획 1', en: '1 engineer · 1 artist · 1 designer' },
+    team: {
+      ko: '프로그래머 1 · 그래픽 1 · 기획 1',
+      en: '1 engineer · 1 artist · 1 designer',
+    },
     summary: {
       ko: '‘1+1=3?’ 머지 상점 운영 시뮬레이션. 3인 개발팀에서 아트 전 영역을 담당해 상점 운영 루프가 한 화면에서 읽히도록 UI를 설계했습니다.',
       en: 'A “1+1=3?” merge-and-run-a-shop simulation. On a three-person team I owned all the art, laying out the UI so the whole shop loop reads on one screen.',
@@ -186,7 +207,11 @@ export const shippedTitles: Project[] = [
       ['04_shop.webp', '인게임 · 상점 운영', 'In-game · Shop'],
       ['05_daily_reward.webp', '일일 보상 팝업', 'Daily Reward Popup'],
       ['06_new_fruit.webp', '신규 상품 해금', 'New Item Unlock'],
-      ['07_character_icon.webp', '캐릭터 · 아이콘 세트', 'Character & Icon Set'],
+      [
+        '07_character_icon.webp',
+        '캐릭터 · 아이콘 세트',
+        'Character & Icon Set',
+      ],
     ]),
   },
   {
@@ -232,7 +257,11 @@ export const shippedTitles: Project[] = [
     ],
     gallery: shots('deathcrow', [
       ['01_key_art.webp', '키 아트', 'Key Art'],
-      ['02_ingame_hero.webp', '인게임 비주얼 아이덴티티', 'In-game Visual Identity'],
+      [
+        '02_ingame_hero.webp',
+        '인게임 비주얼 아이덴티티',
+        'In-game Visual Identity',
+      ],
       ['03_ingame_01.webp', '인게임 화면', 'In-game Screen'],
       ['04_ingame_02.webp', '인게임 · 스킬 연출', 'In-game · Skill FX'],
       ['05_ingame_03.webp', '인게임 · 각성', 'In-game · Awakening'],
@@ -245,7 +274,11 @@ export const shippedTitles: Project[] = [
       ['12_defeat.webp', '패배 연출', 'Defeat Sequence'],
       ['13_gacha.webp', '가챠 · 소환 결과', 'Gacha · Summon Result'],
       ['14_story.webp', '스토리 모드', 'Story Mode'],
-      ['15_art_resource.webp', '2D 아트 리소스 · UI 제작', '2D Art & UI Production'],
+      [
+        '15_art_resource.webp',
+        '2D 아트 리소스 · UI 제작',
+        '2D Art & UI Production',
+      ],
       ['16_ad_creative.webp', '광고 소재 디자인', 'Ad Creative Design'],
     ]),
   },
@@ -308,15 +341,51 @@ export const casualTitles: Project[] = [
     gallery: shots('color-flip', [
       ['Image Sequence_011_0000.webp', '타이틀 · 캐릭터', 'Title & Character'],
       ['Image Sequence_015_0000.webp', '퍼즐 보드', 'Puzzle Board'],
-      ['Image Sequence_016_0000.webp', '퍼즐 보드 · 진행', 'Puzzle Board · In Play'],
-      ['Image Sequence_017_0000.webp', '퍼즐 보드 · 부스터', 'Puzzle Board · Booster'],
-      ['Image Sequence_018_0000.webp', '퍼즐 보드 · 클리어 직전', 'Puzzle Board · Near Clear'],
-      ['Image Sequence_001_0000.webp', '매그마 러쉬 · 인트로', 'Magma Rush · Intro'],
-      ['Image Sequence_004_0000.webp', '매그마 러쉬 · 진행', 'Magma Rush · Progress'],
-      ['Image Sequence_005_0000.webp', '매그마 러쉬 · 보상', 'Magma Rush · Reward'],
-      ['Image Sequence_008_0000.webp', '컬러 레이스 · 인트로', 'Color Race · Intro'],
-      ['Image Sequence_007_0000.webp', '컬러 레이스 · 랭킹', 'Color Race · Ranking'],
-      ['Image Sequence_009_0000.webp', '컬러 레이스 · 진행', 'Color Race · Progress'],
+      [
+        'Image Sequence_016_0000.webp',
+        '퍼즐 보드 · 진행',
+        'Puzzle Board · In Play',
+      ],
+      [
+        'Image Sequence_017_0000.webp',
+        '퍼즐 보드 · 부스터',
+        'Puzzle Board · Booster',
+      ],
+      [
+        'Image Sequence_018_0000.webp',
+        '퍼즐 보드 · 클리어 직전',
+        'Puzzle Board · Near Clear',
+      ],
+      [
+        'Image Sequence_001_0000.webp',
+        '매그마 러쉬 · 인트로',
+        'Magma Rush · Intro',
+      ],
+      [
+        'Image Sequence_004_0000.webp',
+        '매그마 러쉬 · 진행',
+        'Magma Rush · Progress',
+      ],
+      [
+        'Image Sequence_005_0000.webp',
+        '매그마 러쉬 · 보상',
+        'Magma Rush · Reward',
+      ],
+      [
+        'Image Sequence_008_0000.webp',
+        '컬러 레이스 · 인트로',
+        'Color Race · Intro',
+      ],
+      [
+        'Image Sequence_007_0000.webp',
+        '컬러 레이스 · 랭킹',
+        'Color Race · Ranking',
+      ],
+      [
+        'Image Sequence_009_0000.webp',
+        '컬러 레이스 · 진행',
+        'Color Race · Progress',
+      ],
       ['Image Sequence_023_0000.webp', '컬러 패스', 'Color Pass'],
       ['Image Sequence_012_0000.webp', '상점', 'Shop'],
     ]),
@@ -363,19 +432,63 @@ export const casualTitles: Project[] = [
       { ko: '난이도', en: 'Difficulty' },
     ],
     gallery: shots('hamster-loop', [
-      ['Capture_20260901_083255_212.webp', '레벨 맵 · 시작', 'Level Map · Start'],
-      ['Capture_20260901_083330_261.webp', '퍼즐 보드 · 레벨 1', 'Puzzle Board · Level 1'],
-      ['Capture_20260901_083334_375.webp', '퍼즐 보드 · 진행', 'Puzzle Board · In Play'],
-      ['Capture_20260901_083352_368.webp', '레벨 클리어 · 캐릭터', 'Level Clear · Character'],
-      ['Capture_20260901_083407_931.webp', 'VERY HARD 인트로', 'Very Hard Intro'],
-      ['Capture_20260901_083413_825.webp', '고난도 보드', 'High-difficulty Board'],
-      ['Capture_20260901_083458_023.webp', '레벨 맵 · 49단계', 'Level Map · Stage 49'],
-      ['Capture_20260901_083507_639.webp', '부스터 안내 팝업', 'Booster Tooltip'],
+      [
+        'Capture_20260901_083255_212.webp',
+        '레벨 맵 · 시작',
+        'Level Map · Start',
+      ],
+      [
+        'Capture_20260901_083330_261.webp',
+        '퍼즐 보드 · 레벨 1',
+        'Puzzle Board · Level 1',
+      ],
+      [
+        'Capture_20260901_083334_375.webp',
+        '퍼즐 보드 · 진행',
+        'Puzzle Board · In Play',
+      ],
+      [
+        'Capture_20260901_083352_368.webp',
+        '레벨 클리어 · 캐릭터',
+        'Level Clear · Character',
+      ],
+      [
+        'Capture_20260901_083407_931.webp',
+        'VERY HARD 인트로',
+        'Very Hard Intro',
+      ],
+      [
+        'Capture_20260901_083413_825.webp',
+        '고난도 보드',
+        'High-difficulty Board',
+      ],
+      [
+        'Capture_20260901_083458_023.webp',
+        '레벨 맵 · 49단계',
+        'Level Map · Stage 49',
+      ],
+      [
+        'Capture_20260901_083507_639.webp',
+        '부스터 안내 팝업',
+        'Booster Tooltip',
+      ],
       ['Capture_20260901_083511_125.webp', '보드 진행', 'Board In Play'],
       ['Capture_20260901_083517_551.webp', '힌트 · 부스터', 'Hint & Booster'],
-      ['Capture_20260901_083525_541.webp', '보드 · 클리어 직전', 'Board · Near Clear'],
-      ['Capture_20260901_083310_090.webp', '상점 · 코인 패키지', 'Shop · Coin Packages'],
-      ['Capture_20260901_083320_715.webp', '상점 · 젬 패키지', 'Shop · Gem Packages'],
+      [
+        'Capture_20260901_083525_541.webp',
+        '보드 · 클리어 직전',
+        'Board · Near Clear',
+      ],
+      [
+        'Capture_20260901_083310_090.webp',
+        '상점 · 코인 패키지',
+        'Shop · Coin Packages',
+      ],
+      [
+        'Capture_20260901_083320_715.webp',
+        '상점 · 젬 패키지',
+        'Shop · Gem Packages',
+      ],
     ]),
   },
   {
@@ -396,12 +509,24 @@ export const casualTitles: Project[] = [
       { ko: '성장', en: 'Progression' },
     ],
     gallery: shots('gear-truck', [
-      ['Capture_20260902_080511_364.webp', '차량 커스터마이징', 'Vehicle Customization'],
-      ['Capture_20260902_080520_773.webp', '차량 업그레이드', 'Vehicle Upgrade'],
+      [
+        'Capture_20260902_080511_364.webp',
+        '차량 커스터마이징',
+        'Vehicle Customization',
+      ],
+      [
+        'Capture_20260902_080520_773.webp',
+        '차량 업그레이드',
+        'Vehicle Upgrade',
+      ],
       ['Capture_20260902_081051_344.webp', '미션 이벤트', 'Mission Event'],
       ['Capture_20260902_081114_830.webp', '미션 목록', 'Mission List'],
       ['Capture_20260902_081117_901.webp', '보드 이벤트 맵', 'Board Event Map'],
-      ['Capture_20260902_081120_588.webp', '이벤트 보상 목록', 'Event Reward List'],
+      [
+        'Capture_20260902_081120_588.webp',
+        '이벤트 보상 목록',
+        'Event Reward List',
+      ],
       ['Capture_20260902_075939_439.webp', 'BM · VIP 팩', 'BM · VIP Pack'],
       ['Capture_20260902_075945_725.webp', '보상 획득 연출', 'Reward Acquired'],
     ]),
@@ -425,7 +550,11 @@ export const casualTitles: Project[] = [
     ],
     gallery: shots('color-block-away', [
       ['01_block_exit.webp', '블록 탈출 연출', 'Block Exit'],
-      ['03_next_level_transition.webp', '다음 레벨 전환', 'Next Level Transition'],
+      [
+        '03_next_level_transition.webp',
+        '다음 레벨 전환',
+        'Next Level Transition',
+      ],
       ['04_time_stop_intro.webp', '타임 스톱 부스터', 'Time Stop Booster'],
       ['06_final_clear.webp', '최종 클리어', 'Final Clear'],
       ['01_00m01s.webp', '타이틀 · 보드', 'Title Board'],
@@ -478,15 +607,36 @@ export const personalWorks: Shot[] = shots('personal-works', [
   ['01_jungle.webp', '일러스트 · 정글', 'Illustration · Jungle'],
   ['02_desert.webp', '일러스트 · 사막', 'Illustration · Desert'],
   ['06_character.webp', '캐릭터 스프라이트', 'Character Sprites'],
-  ['07_skeleton.webp', '캐릭터 디자인 · 스켈레톤', 'Character Design · Skeleton'],
+  [
+    '07_skeleton.webp',
+    '캐릭터 디자인 · 스켈레톤',
+    'Character Design · Skeleton',
+  ],
   ['05_item_art.webp', '인게임 아이템 아트', 'In-game Item Art'],
 ]);
 
 export const motionReel: Shot[] = [
-  { f: '/library/die-tomato/04_multi_kill.webp', ko: '콤보 피드백', en: 'Combo feedback' },
-  { f: '/library/block-clash/06_magic_barrage.webp', ko: '스킬 임팩트', en: 'Skill impact' },
-  { f: '/library/color-block-away/06_final_clear.webp', ko: '클리어 전환', en: 'Clear transition' },
-  { f: '/library/block-miner/05_nailgun_unlock.webp', ko: '해금 순간', en: 'Unlock moment' },
+  {
+    f: '/library/die-tomato/04_multi_kill.webp',
+    ko: '콤보 피드백',
+    en: 'Combo feedback',
+  },
+  {
+    f: '/library/block-clash/06_magic_barrage.webp',
+    ko: '스킬 임팩트',
+    en: 'Skill impact',
+  },
+  {
+    f: '/library/color-block-away/06_final_clear.webp',
+    ko: '클리어 전환',
+    en: 'Clear transition',
+  },
+  {
+    f: '/library/block-miner/05_nailgun_unlock.webp',
+    ko: '해금 순간',
+    en: 'Unlock moment',
+  },
 ];
 
-export const totalShots = allProjects.reduce((n, p) => n + p.gallery.length, 0) + personalWorks.length;
+export const totalShots =
+  allProjects.reduce((n, p) => n + p.gallery.length, 0) + personalWorks.length;

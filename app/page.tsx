@@ -26,7 +26,15 @@ function ratioOf(src: string) {
 /** 애니메이션 캡처인지. MOTION 배지 표시에 쓴다. */
 const isMotion = (src: string) => assetSize[src]?.[2] === true;
 
-function ProjectCard({ project, lang, onOpen }: { project: Project; lang: Lang; onOpen: (p: Project) => void }) {
+function ProjectCard({
+  project,
+  lang,
+  onOpen,
+}: {
+  project: Project;
+  lang: Lang;
+  onOpen: (p: Project) => void;
+}) {
   return (
     <article className="project-card">
       <button
@@ -34,9 +42,16 @@ function ProjectCard({ project, lang, onOpen }: { project: Project; lang: Lang; 
         onClick={() => onOpen(project)}
         aria-label={`${project.title} — ${pick(copy.openProject, lang)}`}
       >
-        <div className="project-media" style={{ '--accent': project.accent } as React.CSSProperties}>
+        <div
+          className="project-media"
+          style={{ '--accent': project.accent } as React.CSSProperties}
+        >
           <span className="project-index">{project.index}</span>
-          <img src={project.cover} alt={`${project.title} ${pick(copy.gameUiScreen, lang)}`} loading="lazy" />
+          <img
+            src={project.cover}
+            alt={`${project.title} ${pick(copy.gameUiScreen, lang)}`}
+            loading="lazy"
+          />
           <span className="media-status">
             {project.period ?? 'SHIPPED'} <b aria-hidden="true">↗</b>
           </span>
@@ -70,7 +85,8 @@ export default function Home() {
   useEffect(() => {
     if (!selected) return;
     const previousOverflow = document.body.style.overflow;
-    const closeOnEscape = (event: KeyboardEvent) => event.key === 'Escape' && setSelected(null);
+    const closeOnEscape = (event: KeyboardEvent) =>
+      event.key === 'Escape' && setSelected(null);
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', closeOnEscape);
     return () => {
@@ -80,7 +96,10 @@ export default function Home() {
   }, [selected]);
 
   const t = useCallback((text: Text) => text[lang], [lang]);
-  const openProject = useCallback((project: Project) => setSelected(project), []);
+  const openProject = useCallback(
+    (project: Project) => setSelected(project),
+    [],
+  );
 
   return (
     <main>
@@ -99,11 +118,23 @@ export default function Home() {
             <i />
             {t(copy.availability)}
           </span>
-          <div className="lang-switch" role="group" aria-label={t(copy.langLabel)}>
-            <button type="button" onClick={() => setLang('ko')} aria-pressed={lang === 'ko'}>
+          <div
+            className="lang-switch"
+            role="group"
+            aria-label={t(copy.langLabel)}
+          >
+            <button
+              type="button"
+              onClick={() => setLang('ko')}
+              aria-pressed={lang === 'ko'}
+            >
               KO
             </button>
-            <button type="button" onClick={() => setLang('en')} aria-pressed={lang === 'en'}>
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+            >
               EN
             </button>
           </div>
@@ -116,7 +147,7 @@ export default function Home() {
             <img src="/library/mushroom-hero/03_stage_map.webp" alt="" />
           </div>
           <div className="hero-device hero-device-b">
-            <img src="/media/die-tomato-ricochet.webp" alt="" />
+            <img src="/library/deathcrow/04_ingame_02.webp" alt="" />
           </div>
           <div className="hero-device hero-device-c">
             <img src="/library/bounty-pang/05_growth_package.webp" alt="" />
@@ -129,7 +160,11 @@ export default function Home() {
         </h1>
         <div className="hero-footer">
           <p className="lined">{t(copy.heroBody)}</p>
-          <a className="round-link" href="#work" aria-label={t(copy.exploreAria)}>
+          <a
+            className="round-link"
+            href="#work"
+            aria-label={t(copy.exploreAria)}
+          >
             <span>{t(copy.explore)}</span>
             <b aria-hidden="true">↘</b>
           </a>
@@ -164,7 +199,12 @@ export default function Home() {
         </div>
         <div className="project-grid featured-grid">
           {shippedTitles.map((project) => (
-            <ProjectCard key={project.id} project={project} lang={lang} onOpen={openProject} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              lang={lang}
+              onOpen={openProject}
+            />
           ))}
         </div>
 
@@ -174,7 +214,12 @@ export default function Home() {
         </div>
         <div className="project-grid casual-grid">
           {casualTitles.map((project) => (
-            <ProjectCard key={project.id} project={project} lang={lang} onOpen={openProject} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              lang={lang}
+              onOpen={openProject}
+            />
           ))}
         </div>
       </section>
@@ -192,7 +237,11 @@ export default function Home() {
           {motionReel.map((item, index) => (
             <figure key={item.f}>
               <div>
-                <img src={item.f} alt={`${t(item)} ${t(copy.motionCase)}`} loading="lazy" />
+                <img
+                  src={item.f}
+                  alt={`${t(item)} ${t(copy.motionCase)}`}
+                  loading="lazy"
+                />
                 <span>0{index + 1}</span>
               </div>
               <figcaption>{t(item)}</figcaption>
@@ -212,9 +261,20 @@ export default function Home() {
         </div>
         <div className="personal-grid">
           {personalWorks.map((item, index) => (
-            <figure key={item.f} className={index < 2 ? 'personal-featured' : ''}>
-              <div className="personal-media" style={{ aspectRatio: String(ratioOf(item.f)) }}>
-                <img src={item.f} alt={t(item)} loading="lazy" decoding="async" />
+            <figure
+              key={item.f}
+              className={index < 2 ? 'personal-featured' : ''}
+            >
+              <div
+                className="personal-media"
+                style={{ aspectRatio: String(ratioOf(item.f)) }}
+              >
+                <img
+                  src={item.f}
+                  alt={t(item)}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <figcaption>
                 <span>{String(index + 1).padStart(2, '0')}</span>
@@ -275,7 +335,9 @@ export default function Home() {
       {selected && (
         <div
           className="dialog-overlay"
-          onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}
+          onMouseDown={(event) =>
+            event.target === event.currentTarget && setSelected(null)
+          }
         >
           <section
             className="portfolio-dialog"
@@ -284,12 +346,17 @@ export default function Home() {
             aria-labelledby="project-dialog-title"
             aria-describedby="project-dialog-description"
           >
-            <button className="dialog-close" onClick={() => setSelected(null)} aria-label={t(copy.dialogClose)}>
+            <button
+              className="dialog-close"
+              onClick={() => setSelected(null)}
+              aria-label={t(copy.dialogClose)}
+            >
               ×
             </button>
             <header className="dialog-heading">
               <p className="dialog-index">
-                {t(copy.dialogProject)} {selected.index} / {String(allProjects.length).padStart(2, '0')}
+                {t(copy.dialogProject)} {selected.index} /{' '}
+                {String(allProjects.length).padStart(2, '0')}
               </p>
               <h2 id="project-dialog-title">{selected.title}</h2>
               <p id="project-dialog-description">{t(selected.summary)}</p>
@@ -344,8 +411,14 @@ export default function Home() {
               </section>
             )}
 
-            <div className="dialog-hero" style={{ '--accent': selected.accent } as React.CSSProperties}>
-              <img src={selected.cover} alt={`${selected.title} ${t(copy.gameUiScreen)}`} />
+            <div
+              className="dialog-hero"
+              style={{ '--accent': selected.accent } as React.CSSProperties}
+            >
+              <img
+                src={selected.cover}
+                alt={`${selected.title} ${t(copy.gameUiScreen)}`}
+              />
               <p>
                 <span aria-hidden="true">▦</span> {t(copy.dialogArchive)}
               </p>
@@ -355,16 +428,29 @@ export default function Home() {
               {selected.gallery.map((shot, index) => {
                 const ratio = ratioOf(shot.f);
                 return (
-                <figure key={shot.f} className={ratio > 1.15 ? 'gallery-wide' : ''}>
-                  <div className="gallery-media" style={{ aspectRatio: String(ratio) }}>
-                    <img src={shot.f} alt={`${selected.title} — ${t(shot)}`} loading="lazy" decoding="async" />
-                    {isMotion(shot.f) && <span className="gif-badge">{t(copy.motionBadge)}</span>}
-                  </div>
-                  <figcaption>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    {t(shot)}
-                  </figcaption>
-                </figure>
+                  <figure
+                    key={shot.f}
+                    className={ratio > 1.15 ? 'gallery-wide' : ''}
+                  >
+                    <div
+                      className="gallery-media"
+                      style={{ aspectRatio: String(ratio) }}
+                    >
+                      <img
+                        src={shot.f}
+                        alt={`${selected.title} — ${t(shot)}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {isMotion(shot.f) && (
+                        <span className="gif-badge">{t(copy.motionBadge)}</span>
+                      )}
+                    </div>
+                    <figcaption>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      {t(shot)}
+                    </figcaption>
+                  </figure>
                 );
               })}
             </div>
