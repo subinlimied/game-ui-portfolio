@@ -68,6 +68,52 @@ def drop_illustrator_data(doc: pymupdf.Document) -> int:
     return n
 
 
+def recompress_images(doc: pymupdf.Document, quality: int, floor: int = 60_000):
+    """큰 이미지만 골라 JPEG 로 다시 인코딩한다. 픽셀 크기는 그대로 둔다.
+
+    pymupdf 의 rewrite_images() 를 쓰지 않는다. 그 함수는 Figma 가 내보낸
+    페이지의 벡터 채색을 망가뜨린다(둥근 배지가 검게 칠해짐). 여기서는
+    이미지 XObject 의 스트림만 바꾸고 SMask·패턴·폰트는 건드리지 않는다.
+    """
+    seen, replaced, before, after = set(), 0, 0, 0
+    for page in doc:
+        for info in page.get_images(full=True):
+            xref = info[0]
+            if xref in seen:
+                continue
+            seen.add(xref)
+            raw = doc.xref_stream_raw(xref)
+            if raw is None:
+                continue
+            before += len(raw)
+            if len(raw) < floor:
+                after += len(raw)
+                continue
+
+            pix = pymupdf.Pixmap(doc, xref)
+            if pix.alpha:
+                pix = pymupdf.Pixmap(pix, 0)
+            if pix.n > 3:
+                pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+            jpg = pix.tobytes("jpeg", jpg_quality=quality)
+            if len(jpg) >= len(raw) * 0.9:
+                after += len(raw)
+                continue
+
+            # 같은 객체를 고치므로 SMask(둥근 모서리 마스크) 참조는 그대로 남는다.
+            doc.update_stream(xref, jpg, new=True, compress=False)
+            doc.xref_set_key(xref, "Filter", "/DCTDecode")
+            doc.xref_set_key(xref, "ColorSpace", "/DeviceRGB")
+            doc.xref_set_key(xref, "BitsPerComponent", "8")
+            doc.xref_set_key(xref, "Width", str(pix.width))
+            doc.xref_set_key(xref, "Height", str(pix.height))
+            doc.xref_set_key(xref, "DecodeParms", "null")
+            after += len(jpg)
+            replaced += 1
+
+    return replaced, len(seen), before, after
+
+
 def render(doc: pymupdf.Document, index: int, dpi: int = 100) -> pymupdf.Pixmap:
     return doc[index].get_pixmap(dpi=dpi)
 
@@ -109,9 +155,11 @@ def main() -> int:
     pages = drop_illustrator_data(doc)
     print(f"  Illustrator 편집 데이터 제거: {pages}쪽")
 
-    # dpi_target 을 두지 않아 픽셀 크기는 그대로다. 인코딩만 바뀐다.
-    doc.rewrite_images(quality=args.quality, lossy=True, lossless=True)
-    print(f"  이미지 재인코딩 (품질 {args.quality}, 해상도 유지)")
+    n, total, img_before, img_after = recompress_images(doc, args.quality)
+    print(
+        f"  이미지 재인코딩 (품질 {args.quality}, 해상도 유지): "
+        f"{n}/{total}개 교체, {img_before / 1048576:.1f}→{img_after / 1048576:.1f}MB"
+    )
 
     doc.subset_fonts()
     doc.save(args.dst, garbage=4, deflate=True, clean=True)
