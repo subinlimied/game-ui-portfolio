@@ -9,7 +9,6 @@ export const copy = {
   toHome: { ko: '처음으로', en: 'Back to top' },
   mainMenu: { ko: '주요 메뉴', en: 'Main menu' },
   langLabel: { ko: '언어 전환', en: 'Switch language' },
-  availability: { ko: '11개 출시 타이틀', en: '11 shipped titles' },
 
   heroEyebrow: { ko: 'GAME UI/UX PORTFOLIO', en: 'GAME UI/UX PORTFOLIO' },
   heroTitleA: { ko: 'Systems that make', en: 'Systems that make' },
@@ -24,7 +23,6 @@ export const copy = {
   statsAria: { ko: '포트폴리오 요약', en: 'Portfolio summary' },
   statTitles: { ko: '출시 타이틀', en: 'Shipped titles' },
   statShots: { ko: 'UI 캡처', en: 'UI captures' },
-  statYears: { ko: '년의 실무', en: 'Years in production' },
   statsNote: {
     ko: '코어 플레이에서 라이브 옵스까지,\n하나의 경험으로 설계합니다.',
     en: 'From core play to live ops,\ndesigned as a single experience.',

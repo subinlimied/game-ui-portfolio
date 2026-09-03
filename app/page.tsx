@@ -26,6 +26,125 @@ function ratioOf(src: string) {
 /** 애니메이션 캡처인지. MOTION 배지 표시에 쓴다. */
 const isMotion = (src: string) => assetSize[src]?.[2] === true;
 
+/**
+ * 히어로 목업에 쓸 움직이는 캡처. 세로 화면만 고른다.
+ * /media/ 의 커버는 library 클립과 내용이 겹쳐 제외한다.
+ */
+const heroClips = Object.keys(assetSize)
+  .filter((src) => {
+    const [w, h, anim] = assetSize[src];
+    return anim && h > w && src.startsWith('/library/');
+  })
+  .sort();
+
+/**
+ * 첫 화면에 쓰는 정지 캡처. 서버와 클라이언트가 같은 것을 그려야 하므로 고정한다.
+ * 모션을 줄이도록 설정한 사용자에게는 이 상태가 그대로 남는다.
+ */
+const initialClips = [
+  '/library/mushroom-hero/03_stage_map.webp',
+  '/library/deathcrow/04_ingame_02.webp',
+  '/library/bounty-pang/05_growth_package.webp',
+];
+
+function shuffledTrio(exclude: string[]) {
+  const pool = heroClips.filter((src) => !exclude.includes(src));
+  const picked: string[] = [];
+  while (picked.length < 3 && pool.length > 0) {
+    picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  }
+  return picked;
+}
+
+/**
+ * 히어로의 기기 목업 3대. 정지 캡처로 먼저 그린 뒤(첫 화면이 빨리 뜨도록),
+ * 움직이는 캡처를 하나씩 받아 와 페이드로 갈아 끼우고 계속 순환시킨다.
+ */
+type HeroSlot = { src: string; prev: string | null };
+
+function HeroDevices() {
+  const [clips, setClips] = useState<HeroSlot[]>(() =>
+    initialClips.map((src) => ({ src, prev: null })),
+  );
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches) return;
+
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout>;
+
+    // 다음에 보여 줄 캡처를 미리 받아 둔다. 교체 순간에 빈 칸이 생기지 않게.
+    const preload = (src: string) =>
+      new Promise<void>((resolve) => {
+        const img = new Image();
+        img.onload = img.onerror = () => resolve();
+        img.src = src;
+      });
+
+    void (async () => {
+      // 화면에 걸린 3장을 클로저 안에서 직접 들고 간다.
+      // state 를 참조하면 순환 함수가 처음 값에 묶여 버린다.
+      let current = shuffledTrio([]);
+      await Promise.all(current.map(preload));
+      if (cancelled) return;
+      setClips(current.map((src) => ({ src, prev: null })));
+
+      // 한 대씩 번갈아 바꿔서 화면 전체가 동시에 흔들리지 않게 한다.
+      let slot = 0;
+      const rotate = async () => {
+        const rest = heroClips.filter((src) => !current.includes(src));
+        const chosen = rest[Math.floor(Math.random() * rest.length)];
+        await preload(chosen);
+        if (cancelled) return;
+        const outgoing = current[slot];
+        current = current.map((src, i) => (i === slot ? chosen : src));
+        const at = slot;
+        setClips((prev) =>
+          prev.map((c, i) =>
+            i === at ? { src: chosen, prev: outgoing } : { ...c, prev: null },
+          ),
+        );
+        slot = (slot + 1) % 3;
+        timer = setTimeout(rotate, 4200);
+      };
+      timer = setTimeout(rotate, 4200);
+    })();
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+    // 최초 마운트에서 한 번만 순환을 시작한다.
+  }, []);
+
+  const clearPrev = (at: number) =>
+    setClips((prev) =>
+      prev.map((c, i) => (i === at ? { ...c, prev: null } : c)),
+    );
+
+  return (
+    <div className="hero-visual" aria-hidden="true">
+      {['a', 'b', 'c'].map((slot, i) => (
+        <div className={`hero-device hero-device-${slot}`} key={slot}>
+          {/* 새 캡처는 항상 불투명하게 깔린다. 애니메이션이 돌지 않아도 보인다. */}
+          <img src={clips[i].src} alt="" decoding="async" />
+          {/* 이전 캡처가 그 위에서 사라진다. 페이드가 없더라도 화면은 비지 않는다. */}
+          {clips[i].prev && (
+            <img
+              key={clips[i].prev}
+              className="hero-clip-out"
+              src={clips[i].prev}
+              alt=""
+              onAnimationEnd={() => clearPrev(i)}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function ProjectCard({
   project,
   lang,
@@ -114,10 +233,6 @@ export default function Home() {
           <a href="#about">{t(copy.navAbout)}</a>
         </nav>
         <div className="header-end">
-          <span className="availability">
-            <i />
-            {t(copy.availability)}
-          </span>
           <div
             className="lang-switch"
             role="group"
@@ -142,17 +257,7 @@ export default function Home() {
       </header>
 
       <section className="hero" id="top">
-        <div className="hero-visual" aria-hidden="true">
-          <div className="hero-device hero-device-a">
-            <img src="/library/mushroom-hero/03_stage_map.webp" alt="" />
-          </div>
-          <div className="hero-device hero-device-b">
-            <img src="/library/deathcrow/04_ingame_02.webp" alt="" />
-          </div>
-          <div className="hero-device hero-device-c">
-            <img src="/library/bounty-pang/05_growth_package.webp" alt="" />
-          </div>
-        </div>
+        <HeroDevices />
         <p className="eyebrow">{t(copy.heroEyebrow)}</p>
         <h1>
           {t(copy.heroTitleA)}
@@ -179,10 +284,6 @@ export default function Home() {
         <div>
           <strong>{totalShots}</strong>
           <span>{t(copy.statShots)}</span>
-        </div>
-        <div>
-          <strong>04</strong>
-          <span>{t(copy.statYears)}</span>
         </div>
         <p className="lined">{t(copy.statsNote)}</p>
       </section>
