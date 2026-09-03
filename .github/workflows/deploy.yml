@@ -1,0 +1,71 @@
+# main 에 푸시할 때마다 사이트를 정적으로 내보내 GitHub Pages 로 배포한다.
+#
+# 최초 1회 설정: 저장소 Settings > Pages > Build and deployment >
+# Source 를 "GitHub Actions" 로 바꿔 주세요.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # <user>.github.io 저장소는 도메인 루트에, 그 외 저장소는
+      # <user>.github.io/<repo>/ 아래에 놓이므로 접두사가 필요하다.
+      - name: 배포 경로 계산
+        id: base
+        run: |
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [[ "$repo" == *.github.io ]]; then
+            echo "path=" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=/$repo" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 정적 사이트 내보내기
+        run: ./scripts/export-static.sh
+        env:
+          BASE_PATH: ${{ steps.base.outputs.path }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

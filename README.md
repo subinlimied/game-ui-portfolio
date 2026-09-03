@@ -66,8 +66,48 @@ python3 -m pip install pillow
   섹션 단위로 잘라낸 것입니다. 용량이 커서 git에는 올리지 않습니다.
 - `~/Desktop/스크린샷/` — 캐주얼 타이틀 7종의 원본 스크린샷.
 
+## 배포
+
+둘 다 무료이고, 둘 다 git 푸시로 자동 배포됩니다.
+
+### GitHub Pages (설정 완료)
+
+`.github/workflows/deploy.yml` 이 들어 있습니다. GitHub 에 **public** 저장소로 올린 뒤
+**Settings → Pages → Build and deployment → Source** 를 `GitHub Actions` 로 바꾸면,
+이후 `main` 에 푸시할 때마다 자동 배포됩니다.
+
+워크플로가 저장소 이름을 보고 경로를 알아서 맞춥니다.
+`<사용자명>.github.io` 저장소면 도메인 루트에, 그 외에는 `/<저장소명>` 아래에 놓입니다.
+
+### Cloudflare Workers
+
+이 프로젝트는 원래 Cloudflare Workers 용으로 빌드됩니다. 정적 파일 요청은
+무료 플랜에서 요청 수·대역폭 제한이 없어서, 이미지가 많은 이 사이트에는 조건이 가장 좋습니다.
+
+```bash
+npx wrangler login
+pnpm build
+npx wrangler deploy --config dist/server/wrangler.json
+```
+
+대시보드에서 저장소를 연결하면(Workers Builds) 푸시할 때마다 자동 배포됩니다.
+
+### 정적 파일로 직접 내보내기
+
+vinext 에는 정적 내보내기 모드가 없어서, 프로덕션 워커를 잠깐 띄우고 렌더링된 HTML 을
+받아 `dist/client` 와 합치는 방식으로 만듭니다. 라우트가 `/` 하나뿐이라 이 방법으로 충분합니다.
+
+```bash
+pnpm export                                  # out/ 생성 (도메인 루트용)
+BASE_PATH=/저장소명 ./scripts/export-static.sh # 하위 경로에 올릴 때
+cd out && python3 -m http.server 8899        # 로컬에서 확인
+```
+
+`out/` 은 Netlify, Cloudflare Pages 등 어떤 정적 호스팅에도 그대로 올릴 수 있습니다.
+다만 Netlify 무료 플랜은 월 대역폭이 약 15GB 수준이라 이미지가 많은 이 사이트에는 빠듯하고,
+Vercel Hobby 는 상업적 사용을 금지하고 있어 유료 작업을 수주하는 용도라면 애매합니다.
+
 ## 남은 작업
 
 - 캐주얼 타이틀 7종의 참여 기간 · 역할 정보. `app/projects.ts` 의 각 프로젝트에
   `period` / `role` 필드를 추가하면 카드와 상세 모달에 자동으로 표시됩니다.
-- 배포. `wrangler deploy` 를 쓰려면 Cloudflare 계정 로그인이 필요합니다.
